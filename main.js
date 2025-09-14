@@ -34,7 +34,7 @@ let containerContacts = document.querySelector('.containerContacts')
         let filtered = this.listaContatti.filter(contatto=> contatto.name != removeName)
     },
 
-    editContacts: function(nome, numero){
+    edithContacts: function(nome, numero){
         this.listaContatti.forEach(contatto =>{
             contatto.number = numero
         })
@@ -59,13 +59,14 @@ let containerContacts = document.querySelector('.containerContacts')
 
         }
 
-   })
+   }),
 
    btnAdd.addEventListener('click', ()=>{
     if(nameInput.value != ``){
         rubrica.addContacts(nameInput.value, numberInput.value)
         nameInput.value = ``
         numberInput.value = ``
+        
     }
    })
 
@@ -79,7 +80,7 @@ let containerContacts = document.querySelector('.containerContacts')
     }
    })
 
-   btnEdit.addEventListener('click', ()=>{
+   btnEdith.addEventListener('click', ()=>{
     if(nameInput != ``){
         rubrica.editContacts(nameInput.value, numberInput.value)
         nameInput.value = ``
