@@ -5,7 +5,7 @@ let numberInput = document.querySelector('#numberInput')
 btnShow = document.querySelector('#btnShow')
 btnAdd = document.querySelector('#btnAdd')
 btnRemove = document.querySelector('#btnRemove')
-btnEdit = document.querySelector('#btnEdith')
+btnEdit = document.querySelector('#btnEdit')
 
 let check = false
 
@@ -32,11 +32,14 @@ let containerContacts = document.querySelector('.containerContacts')
 
     removeContacts: function(removeName){
         let filtered = this.listaContatti.filter(contatto=> contatto.name != removeName)
+        this.listaContatti= filtered
     },
 
-    edithContacts: function(nome, numero){
+    editContacts: function(nome, numero){
         this.listaContatti.forEach(contatto =>{
-            contatto.number = numero
+            if(contatto.name == nome){
+                contatto.number = numero
+            }
         })
 
     },
@@ -53,7 +56,7 @@ let containerContacts = document.querySelector('.containerContacts')
             check = true
         }else{
 
-            check =  true
+            check =  false
             containerContacts.innerHTML= ``
             btnShow.innerHTML= `Mostra Contatti`
 
@@ -75,12 +78,11 @@ let containerContacts = document.querySelector('.containerContacts')
     if (nameInput != ``) {
         rubrica.removeContacts(nameInput.value)
         nameInput.value = ``
-        numberInput.value = ``
         
     }
    })
 
-   btnEdith.addEventListener('click', ()=>{
+   btnEdit.addEventListener('click', ()=>{
     if(nameInput != ``){
         rubrica.editContacts(nameInput.value, numberInput.value)
         nameInput.value = ``
